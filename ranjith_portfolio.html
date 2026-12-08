@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Ranjith R G — Data Analysis, Power BI, SQL, Excel and IT Operations.">
+  <title>Ranjith R G | Data Analyst Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a2e;
+      --panel2: #17223a;
+      --text: #edf2ff;
+      --muted: #aab6cf;
+      --accent: #65d6c4;
+      --accent2: #83a8ff;
+      --line: rgba(255,255,255,.10);
+      --shadow: 0 18px 50px rgba(0,0,0,.24);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 80% 0%, #1a2b4a 0, transparent 34%), var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11,16,32,.86); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .4px; font-size: 1.08rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero { padding: 92px 0 76px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 42px; align-items: center; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 800; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.7rem); line-height: 1.08; margin: 14px 0 18px; letter-spacing: -2px; }
+    h1 span { color: var(--accent); }
+    .lead { color: var(--muted); font-size: 1.1rem; max-width: 650px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; font-weight: 700; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { color: #071a1a; background: var(--accent); border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); }
+    .hero-card { background: linear-gradient(145deg, rgba(101,214,196,.14), rgba(131,168,255,.10)); border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: var(--shadow); }
+    .hero-card .initials { width: 82px; height: 82px; border-radius: 22px; display: grid; place-items: center; font-size: 1.7rem; font-weight: 900; color: #071a1a; background: var(--accent); margin-bottom: 22px; }
+    .hero-card p { color: var(--muted); margin: 8px 0; }
+    section { padding: 62px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 4px 0 8px; letter-spacing: -.8px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: var(--shadow); }
+    .card h3 { margin: 0 0 8px; font-size: 1.18rem; }
+    .card p, .card li { color: var(--muted); }
+    .card ul { padding-left: 20px; margin-bottom: 0; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .tag { padding: 6px 11px; border-radius: 999px; color: #c8fff4; background: rgba(101,214,196,.10); border: 1px solid rgba(101,214,196,.22); font-size: .82rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .skill { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .skill h3 { font-size: 1rem; margin: 0 0 8px; color: var(--accent); }
+    .skill p { color: var(--muted); font-size: .92rem; margin: 0; }
+    .timeline { border-left: 2px solid rgba(101,214,196,.45); margin-left: 8px; padding-left: 25px; display: grid; gap: 20px; }
+    .timeline-item { position: relative; }
+    .timeline-item::before { content: ""; position: absolute; left: -33px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(101,214,196,.12); }
+    .meta { color: var(--accent2); font-size: .88rem; font-weight: 700; }
+    .education { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .contact-card { background: linear-gradient(135deg, rgba(101,214,196,.12), rgba(131,168,255,.10)); border: 1px solid var(--line); border-radius: 22px; padding: 30px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 18px; color: var(--accent); font-weight: 700; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); text-align: center; font-size: .88rem; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 65px; }
+      .grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 12px; font-size: .82rem; }
+    }
+    @media (max-width: 460px) {
+      .container { width: min(100% - 28px, 1100px); }
+      nav { align-items: flex-start; padding: 16px 0; flex-direction: column; }
+      .nav-links { flex-wrap: wrap; }
+      .skills-grid { grid-template-columns: 1fr; }
+      h1 { letter-spacing: -1px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">RANJITH <span>R G</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div>
+        <div class="eyebrow">Data Analysis • IT Operations</div>
+        <h1>Hello, I'm <span>Ranjith R G</span></h1>
+        <p class="lead">Entry-level IT professional with 1+ year of experience in system monitoring, incident analysis, backup administration and client reporting. Skilled in SQL, Excel, Power BI and Commvault, with an interest in turning data into clear, useful insights.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">View My Projects</a>
+          <a class="btn" href="mailto:ranjithrgsoftware@gmail.com">Contact Me</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="initials">RRG</div>
+        <h2>Ranjith R G</h2>
+        <p>Data Analysis | SQL | Excel | Power BI</p>
+        <p>IT Operations | Backup Administration</p>
+        <div class="tag-list">
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Root Cause Analysis</span>
+          <span class="tag">Reporting</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Introduction</div>
+          <h2>About Me</h2>
+          <p>A practical mix of IT operations experience and data-analysis skills.</p>
+        </div>
+        <div class="card">
+          <p>I have experience monitoring backup and restore jobs, investigating incidents, validating backup policies and handling restore requests in an enterprise environment. I have also worked on data cleaning, SQL querying and dashboard creation using Excel, MySQL and Power BI. I am looking to contribute to a process-driven team in a data analysis or IT support role.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">What I Work With</div>
+          <h2>Technical Skills</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill"><h3>Data Analysis</h3><p>SQL, MySQL, Excel, Statistics</p></div>
+          <div class="skill"><h3>Data Visualization</h3><p>Power BI, DAX, Power Query, Data Modeling</p></div>
+          <div class="skill"><h3>IT Operations</h3><p>Commvault, Backup Monitoring, Restore Support</p></div>
+          <div class="skill"><h3>Tools</h3><p>VS Code, PyCharm, Git, GitHub</p></div>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <h3>Professional Skills</h3>
+          <p>Data Interpretation · Root Cause Analysis · Documentation · Client Communication · SLA Management · Incident Analysis · Problem Solving</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Selected Work</div>
+          <h2>Projects</h2>
+          <p>Practice projects demonstrating SQL analysis and Power BI reporting.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Retail Sales Analysis</h3>
+            <p class="meta">MySQL · Power BI</p>
+            <ul>
+              <li>Analysed a retail sales dataset using SQL queries including SELECT, JOIN, GROUP BY and ORDER BY.</li>
+              <li>Explored sales trends and top-performing products.</li>
+              <li>Created an interactive Power BI dashboard with KPI cards, charts and slicers to present sales, profit and regional performance.</li>
+            </ul>
+            <div class="tag-list"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">Power BI</span><span class="tag">Dashboard</span></div>
+          </article>
+          <article class="card">
+            <h3>Employee Attrition Analysis</h3>
+            <p class="meta">Excel · MySQL · Power BI</p>
+            <ul>
+              <li>Performed SQL analysis on employee data to explore attrition patterns and workforce trends.</li>
+              <li>Built a Power BI dashboard featuring KPIs, bar charts and slicers.</li>
+              <li>Presented employee distribution and attrition analysis in an interactive report.</li>
+            </ul>
+            <div class="tag-list"><span class="tag">Excel</span><span class="tag">MySQL</span><span class="tag">DAX</span><span class="tag">Power BI</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Career Journey</div>
+          <h2>Experience</h2>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="meta">May 2023 – July 2024</div>
+            <h3>Backup Administrator – Data Protection (Commvault Platform)</h3>
+            <p><strong>Sify Digital Services</strong></p>
+            <ul>
+              <li>Analysed backup and restore job data across 50+ enterprise client environments to monitor performance, track SLA compliance and flag anomalies.</li>
+              <li>Investigated 15+ failure incidents weekly through log and root-cause analysis, working with senior engineers and application teams.</li>
+              <li>Validated backup policies, job configurations and retention rules, documenting exceptions and corrective actions.</li>
+              <li>Handled file, application and database restore requests within SLA timelines and maintained incident documentation.</li>
+            </ul>
+          </article>
+          <article class="timeline-item">
+            <div class="meta">August 2024 – Present</div>
+            <h3>Data Analysis Training & Practice</h3>
+            <p><strong>Besant Technologies</strong></p>
+            <ul>
+              <li>Practised data cleaning, SQL querying and dashboard creation using Excel, MySQL and Power BI.</li>
+              <li>Prepared data reports and visualizations based on requirements.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Academic Background</div>
+          <h2>Education & Certifications</h2>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="education">
+              <div><h3>Bachelor of Technology – Information Technology</h3><p>Velammal Institute of Technology · Chennai</p></div>
+              <div class="meta">2019 – 2023</div>
+            </div>
+            <p>CGPA: 8.0</p>
+          </div>
+          <div class="card">
+            <h3>Certifications</h3>
+            <ul>
+              <li>Google Data Analytics Professional Certificate – Coursera (In Progress)</li>
+              <li>AWS Cloud Practitioner – hands-on exposure to essential AWS services</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="eyebrow">Get In Touch</div>
+          <h2>Let's Connect</h2>
+          <p class="lead">I'm open to opportunities in data analysis, reporting and IT operations.</p>
+          <div class="contact-links">
+            <a href="mailto:ranjithrgsoftware@gmail.com">ranjithrgsoftware@gmail.com</a>
+            <a href="tel:+917200110678">+91 7200110678</a>
+          </div>
+          <p style="color:var(--muted);font-size:.9rem;margin-top:18px">Add your LinkedIn profile URL here when available.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Ranjith R G. Built with HTML and CSS.</div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
